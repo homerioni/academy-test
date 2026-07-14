@@ -1,0 +1,18 @@
+{
+  "name": "padlhub-trial-trainings",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w @padlhub/api\" \"npm run dev -w @padlhub/web\"",
+    "build": "npm run build -w @padlhub/api && npm run build -w @padlhub/web",
+    "seed": "npm run seed -w @padlhub/api",
+    "start:api": "npm run start:prod -w @padlhub/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^6.0.3"
+  }
+}
